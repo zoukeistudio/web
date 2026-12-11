@@ -1,0 +1,2501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Zoukei Studio — Portafolio | Experiencias Digitales 3D & Desarrollo Creativo</title>
+  <meta name="description" id="metaDescription" content="Portafolio oficial de Zoukei Studio. Proyectos destacados en desarrollo web interactivo, dirección de arte 3D y agentes inteligentes.">
+
+  <!-- Favicon usando logo.png -->
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <!-- Google Fonts: Sora & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       VARIABLES Y RESET
+       ========================================================================== */
+    :root {
+      --bg-dark: #0a0f1d;
+      --bg-canvas: #131b2e;
+      --bg-card: rgba(13, 20, 36, 0.72);
+      --border-card: rgba(56, 189, 248, 0.16);
+      --border-card-hover: rgba(56, 189, 248, 0.45);
+      --primary-blue: #0a5bff;
+      --primary-cyan: #38bdf8;
+      --accent-purple: #8b3dff;
+      --accent-glow: rgba(10, 91, 255, 0.45);
+      --text-white: #ffffff;
+      --text-bright: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-subtle: #64748b;
+      --glass-bg: rgba(15, 23, 42, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --glass-blur: blur(16px);
+      --font-display: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      cursor: default;
+    }
+
+    /* Ocultar scrollbar estándar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-dark);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 3px;
+    }
+
+    /* ==========================================================================
+       CURSOR PERSONALIZADO
+       ========================================================================== */
+    .custom-cursor-dot,
+    .custom-cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99999;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.15s cubic-bezier(0.1, 0.9, 0.2, 1);
+    }
+
+    .custom-cursor-dot {
+      width: 8px;
+      height: 8px;
+      background: #ffffff;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.9), 0 0 20px var(--primary-cyan);
+    }
+
+    .custom-cursor-ring {
+      width: 42px;
+      height: 42px;
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      background: rgba(10, 91, 255, 0.08);
+      transform: translate(-50%, -50%);
+      transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .custom-cursor-ring.active {
+      width: 58px;
+      height: 58px;
+      border-color: #ffffff;
+      background: rgba(56, 189, 248, 0.18);
+    }
+
+    @media (pointer: coarse), (max-width: 1024px) {
+      .custom-cursor-dot,
+      .custom-cursor-ring {
+        display: none !important;
+      }
+    }
+
+    /* ==========================================================================
+       BARRA DE NAVEGACIÓN (STICKY / FIXED GLOBAL - EXACTO DE HOME)
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 22px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-sizing: border-box;
+      pointer-events: none;
+      transition: background 0.35s ease, padding 0.35s ease, backdrop-filter 0.35s ease, border-bottom 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    /* Igual que en Home: el header se mantiene transparente al hacer scroll. */
+
+    .nav-brand-left,
+    .nav-menu,
+    .nav-right-container,
+    .hamburger-btn {
+      pointer-events: auto;
+    }
+
+    .nav-brand-left {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .nav-brand-left:hover {
+      transform: translateY(-2px);
+      filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.45));
+    }
+
+    .header-logo-white-img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      padding: 6px 10px;
+      border-radius: 40px;
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-item {
+      padding: 8px 18px;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 30px;
+      transition: all 0.25s ease;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      color: var(--text-white);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-right-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Selector / Botón de traducción de idioma */
+    .lang-switch-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-bright);
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--glass-border);
+      border-radius: 40px;
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      user-select: none;
+    }
+
+    .lang-switch-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(56, 189, 248, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(10, 91, 255, 0.3);
+      color: #ffffff;
+    }
+
+    .lang-switch-btn:active {
+      transform: translateY(0);
+    }
+
+    .lang-switch-btn .globe-icon {
+      color: var(--primary-cyan);
+      transition: transform 0.35s ease;
+    }
+
+    .lang-switch-btn:hover .globe-icon {
+      transform: rotate(25deg);
+    }
+
+    .lang-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .lang-badge .lang-opt {
+      opacity: 0.45;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .lang-badge .lang-opt.active {
+      opacity: 1;
+      color: var(--primary-cyan);
+      font-weight: 700;
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+    }
+
+    .lang-badge .lang-sep {
+      opacity: 0.3;
+      font-weight: 400;
+      margin: 0 1px;
+    }
+
+    .nav-action-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 40px;
+      background: linear-gradient(135deg, var(--primary-blue), #2563eb);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 4px 20px rgba(10, 91, 255, 0.4);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+
+    .nav-action-btn::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40px;
+      height: 200%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: rotate(30deg);
+      transition: transform 0.6s ease;
+    }
+
+    .nav-action-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(10, 91, 255, 0.6);
+    }
+
+    .nav-action-btn:hover::after {
+      transform: translateX(340px) rotate(30deg);
+    }
+
+    /* BOTÓN HAMBURGUESA */
+    .hamburger-btn {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      cursor: pointer;
+      padding: 0;
+      z-index: 100001;
+      transition: all 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .hamburger-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .ham-bar {
+      width: 20px;
+      height: 2px;
+      background-color: #ffffff;
+      border-radius: 2px;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, background-color 0.25s ease;
+      transform-origin: center;
+    }
+
+    .hamburger-btn.active .ham-bar-1 {
+      transform: translateY(7px) rotate(45deg);
+      background-color: var(--primary-cyan);
+    }
+
+    .hamburger-btn.active .ham-bar-2 {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .hamburger-btn.active .ham-bar-3 {
+      transform: translateY(-7px) rotate(-45deg);
+      background-color: var(--primary-cyan);
+    }
+
+    /* MENÚ MÓVIL DRAWER */
+    .mobile-menu-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 320px;
+      max-width: 85%;
+      height: 100%;
+      background: rgba(8, 12, 22, 0.98);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border-left: 1px solid rgba(56, 189, 248, 0.2);
+      z-index: 10000;
+      padding: 30px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      visibility: hidden;
+      pointer-events: none;
+      transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                  visibility 0s linear 0.4s;
+      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.8);
+    }
+
+    .mobile-menu-drawer.open {
+      right: 0;
+      visibility: visible;
+      pointer-events: auto;
+      transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                  visibility 0s linear 0s;
+    }
+
+    .mobile-menu-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mobile-logo-img {
+      height: 30px;
+      width: auto;
+    }
+
+    .mobile-menu-close {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      margin-right: -10px;
+      border-radius: 12px;
+    }
+
+    .mobile-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 30px 0;
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: rgba(15, 23, 42, 0.45);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text-bright);
+      text-decoration: none;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .mobile-nav-link.active {
+      background: rgba(10, 91, 255, 0.25);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--primary-cyan);
+    }
+
+    .mobile-menu-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .mobile-lang-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mobile-lang-title {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mobile-lang-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mobile-lang-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .mobile-lang-btn.active {
+      background: rgba(10, 91, 255, 0.3);
+      border-color: var(--primary-cyan);
+      color: #ffffff;
+    }
+
+    .mobile-cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0a5bff 0%, #38bdf8 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* ==========================================================================
+       HERO PRINCIPAL DE PORTAFOLIO
+       ========================================================================== */
+    .portfolio-hero {
+      position: relative;
+      width: 100%;
+      /* height:auto + min-height evita que el contenido se recorte en
+         pantallas bajas (móvil en horizontal, navegadores con barras). */
+      height: auto;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding: 135px 48px 50px;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+    }
+
+    /* Imagen de fondo a sangre completa (sin franja superior) */
+    .portfolio-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('BG Hero Portfolio.jpg');
+      background-size: cover;
+      background-position: right top;
+      background-repeat: no-repeat;
+      z-index: 0;
+    }
+
+    /* Degradados de contraste sobre la imagen (por detrás del texto y botones) */
+    .portfolio-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(90deg, rgba(8, 12, 22, 0.88) 0%, rgba(8, 12, 22, 0.55) 38%, rgba(8, 12, 22, 0.08) 62%, rgba(8, 12, 22, 0) 100%),
+        linear-gradient(180deg, rgba(8, 12, 22, 0.35) 0%, rgba(8, 12, 22, 0) 10%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Transición suave entre Hero y la sección de filtros (igual que en Home) */
+    .hero-bottom-transition {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 180px;
+      background: linear-gradient(to bottom, transparent 0%, rgba(8, 12, 22, 0.6) 45%, var(--bg-dark) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      align-items: center;
+      gap: 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-text-col {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      max-width: 640px;
+    }
+
+    .portfolio-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--primary-cyan);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      width: fit-content;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.15);
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary-cyan);
+      box-shadow: 0 0 10px var(--primary-cyan);
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
+    .portfolio-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.4vw, 4.2rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .hero-gradient-word {
+      background: linear-gradient(135deg, #38bdf8 0%, #0a5bff 55%, #8b3dff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 25px rgba(56, 189, 248, 0.45));
+      display: inline-block;
+    }
+
+    .portfolio-hero-desc {
+      font-size: clamp(15px, 1.9vw, 18px);
+      font-weight: 450;
+      line-height: 1.65;
+      color: #f1f5f9;
+      max-width: 660px;
+      /* gap del contenedor (22px) + 6px = 28px, igual que el Home */
+      margin-bottom: 6px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+    }
+
+    .btn-explore-projects {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      background: linear-gradient(135deg, var(--primary-blue) 0%, #1d4ed8 100%);
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 30px var(--accent-glow);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      align-self: flex-start;
+    }
+
+    .btn-explore-projects:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 36px rgba(10, 91, 255, 0.65);
+    }
+
+    .btn-explore-projects svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.25s ease;
+    }
+
+    .btn-explore-projects:hover svg {
+      transform: translateX(3px);
+    }
+
+    /* ==========================================================================
+       ENCABEZADO DE LA SECCIÓN DE PROYECTOS (MISMO ESTILO QUE EL HOME)
+       ========================================================================== */
+    .portfolio-intro {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      padding: 76px 48px 24px;
+      background: var(--bg-dark);
+    }
+
+    .portfolio-intro-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .portfolio-intro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 14px;
+      background: rgba(10, 91, 255, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 30px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--primary-cyan);
+      margin-bottom: 12px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .portfolio-intro-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.2vw, 38px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .portfolio-intro-title .gradient-text {
+      background: linear-gradient(135deg, #ffffff 20%, var(--primary-cyan) 75%, var(--primary-blue) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .portfolio-intro-subtitle {
+      font-size: clamp(13px, 1.35vw, 15px);
+      color: #cbd5e1;
+      line-height: 1.45;
+      max-width: 620px;
+      font-weight: 400;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    }
+
+    /* ==========================================================================
+       BENTO GRID ASIMÉTRICO (5 PROYECTOS)
+       ========================================================================== */
+    .portfolio-bento-section {
+      position: relative;
+      width: 100%;
+      padding: 10px 48px 80px;
+    }
+
+    .bento-grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 24px;
+    }
+
+    /* Distribución Asimétrica */
+    .card-p1 { grid-column: 1 / 2; }
+    .card-p2 { grid-column: 2 / 3; }
+    .card-p3 { grid-column: 1 / 2; }
+    .card-p4 { grid-column: 2 / 3; }
+    .card-p5 { grid-column: 1 / -1; }
+
+    /* Tarjeta Bento Base con 3D Perspective Tilt */
+    .bento-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(14, 22, 38, 0.78) 0%, rgba(8, 12, 22, 0.85) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.14);
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 290px;
+      display: flex;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease,
+                  opacity 0.4s ease;
+      cursor: pointer;
+    }
+
+    .bento-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 20px 45px -10px rgba(10, 91, 255, 0.3),
+                  0 0 30px rgba(56, 189, 248, 0.15);
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 32px 34px;
+      z-index: 2;
+    }
+
+    /* Columna de Información */
+    .card-content {
+      position: relative;
+      z-index: 3;
+      max-width: 50%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2vw, 1.85rem);
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .card-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      color: var(--primary-cyan);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 0;
+      width: fit-content;
+      transition: all 0.25s ease;
+      margin-top: 6px;
+    }
+
+    .card-arrow-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+      background: rgba(10, 91, 255, 0.1);
+    }
+
+    .bento-card:hover .card-action-btn {
+      color: #ffffff;
+    }
+
+    .bento-card:hover .card-arrow-circle {
+      border-color: #ffffff;
+      background: var(--primary-cyan);
+      color: #080c16;
+      transform: translateX(4px);
+    }
+
+    /* Contenedor Visual de la Imagen */
+    .card-visual {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 60%;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .visual-img {
+      max-height: 90%;
+      max-width: 100%;
+      object-fit: contain;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 25%, black 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 25%, black 100%);
+    }
+
+    .bento-card:hover .visual-img {
+      transform: scale(1.05) translateY(-3px);
+    }
+
+    /* Configuración especial para Proyecto 05 (Infinite Moments - Escenario Amplio) */
+    .card-p5 {
+      min-height: 270px;
+    }
+
+    .card-p5 .card-content {
+      max-width: 42%;
+    }
+
+    .card-p5 .card-visual {
+      width: 68%;
+    }
+
+    .card-p5 .visual-img.full-landscape {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      object-fit: cover;
+      object-position: center right;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 20%, black 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 20%, black 100%);
+    }
+
+    .demo-pill-btn {
+      position: absolute;
+      bottom: 28px;
+      right: 36px;
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      font-family: var(--font-display);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      transition: all 0.25s ease;
+    }
+
+    .demo-pill-btn:hover {
+      background: rgba(10, 91, 255, 0.45);
+      border-color: var(--primary-cyan);
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .demo-play-icon {
+      color: var(--primary-cyan);
+    }
+
+    /* Glare specular effect */
+    .card-glare {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      z-index: 5;
+      background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.12), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .bento-card:hover .card-glare {
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       CTA FINAL: ¿TIENES UNA IDEA EN MENTE?
+       ========================================================================== */
+    .portfolio-cta-section {
+      position: relative;
+      width: 100%;
+      padding: 20px 48px 90px;
+    }
+
+    .cta-banner-card {
+      max-width: 1240px;
+      margin: 0 auto;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(14, 23, 42, 0.9) 0%, rgba(8, 14, 26, 0.95) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.8),
+                  0 0 35px rgba(10, 91, 255, 0.2);
+      padding: 40px 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+    }
+
+    /* Orbe de luz y cubos 3D decorativos en CTA */
+    .cta-orb-glow {
+      position: absolute;
+      top: 50%;
+      left: -60px;
+      width: 220px;
+      height: 220px;
+      transform: translateY(-50%);
+      background: radial-gradient(circle, rgba(10, 91, 255, 0.45) 0%, rgba(56, 189, 248, 0.15) 45%, transparent 70%);
+      filter: blur(20px);
+      pointer-events: none;
+    }
+
+    .cta-cube-decor {
+      position: absolute;
+      right: 40px;
+      bottom: -20px;
+      width: 120px;
+      height: 120px;
+      border: 1.5px solid rgba(56, 189, 248, 0.25);
+      transform: rotate(35deg);
+      pointer-events: none;
+      background: rgba(10, 91, 255, 0.05);
+      backdrop-filter: blur(6px);
+    }
+
+    .cta-text-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cta-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-subline {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+    }
+
+    .cta-btn-launch {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 32px;
+      border-radius: 40px;
+      background: linear-gradient(135deg, var(--primary-blue) 0%, #1d4ed8 100%);
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 8px 30px var(--accent-glow);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      white-space: nowrap;
+    }
+
+    .cta-btn-launch:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 36px rgba(10, 91, 255, 0.65);
+    }
+
+    .cta-btn-launch svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.25s ease;
+    }
+
+    .cta-btn-launch:hover svg {
+      transform: translateX(3px);
+    }
+
+    /* ==========================================================================
+       MODAL DE DETALLES DEL PROYECTO (INTERACTIVO)
+       ========================================================================== */
+    .project-modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(5, 8, 17, 0.85);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      z-index: 100000;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 24px;
+      overflow-y: auto;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .project-modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .project-modal-box {
+      max-width: 820px;
+      width: 100%;
+      background: linear-gradient(145deg, #0d1527 0%, #080c16 100%);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 28px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85),
+                  0 0 40px rgba(10, 91, 255, 0.3);
+      padding: 40px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin: auto 0;
+      transform: translateY(20px) scale(0.96);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .project-modal-backdrop.open .project-modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: rotate(90deg);
+    }
+
+    .modal-header-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-coming-soon {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: var(--primary-cyan);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .modal-coming-soon[hidden] {
+      display: none;
+    }
+
+    .modal-title {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .modal-preview-area {
+      width: 100%;
+      border-radius: 18px;
+      background: #050811;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      padding: 16px;
+    }
+
+    .modal-preview-img {
+      max-width: 100%;
+      max-height: 280px;
+      object-fit: contain;
+    }
+
+    .modal-preview-img.is-portrait {
+      max-height: 480px;
+      border-radius: 14px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.75), 0 0 28px rgba(56, 189, 248, 0.16);
+    }
+
+    .modal-preview-img[hidden] {
+      display: none;
+    }
+
+    /* Galería de imágenes del modal de Web Design */
+    .modal-gallery {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .modal-gallery[hidden] {
+      display: none;
+    }
+
+    .modal-gallery-item {
+      display: block;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      border-radius: 10px;
+      background: #0b1220;
+    }
+
+    .modal-gallery-item:focus-visible {
+      outline: 2px solid #38bdf8;
+      outline-offset: 3px;
+    }
+
+    .modal-gallery-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .modal-gallery-item:hover .modal-gallery-img {
+      transform: scale(1.06);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .modal-gallery-img {
+        transition: none;
+      }
+      .modal-gallery-item:hover .modal-gallery-img {
+        transform: none;
+      }
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    .modal-contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0a5bff 0%, #38bdf8 100%);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      box-shadow: 0 0 25px rgba(10, 91, 255, 0.4);
+    }
+
+    /* ==========================================================================
+       FOOTER (IDÉNTICO AL HOME)
+       ========================================================================== */
+    .site-footer {
+      width: 100%;
+      padding: 0 48px 14px;
+    }
+
+    .footer-inner {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-logo-img {
+      height: 20px;
+      width: auto;
+      opacity: 0.9;
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .footer-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .footer-nav-link {
+      font-size: 11.5px;
+      color: #94a3b8;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer-nav-link:hover {
+      color: var(--primary-cyan);
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-social-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .footer-social-btn:hover {
+      border-color: var(--primary-cyan);
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .footer-social-btn svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE DESIGN (TABLETS & SMARTPHONES)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .nav-menu {
+        display: none;
+      }
+
+      .desktop-lang-btn {
+        display: none !important;
+      }
+
+      .hamburger-btn {
+        display: flex;
+      }
+
+      .navbar {
+        padding: 16px 24px;
+      }
+
+      .nav-right-container {
+        gap: 10px;
+      }
+
+      /* Ajuste del botón Iniciar Proyecto en Tablet */
+      .nav-action-btn {
+        padding: 9px 16px;
+        font-size: 12.5px;
+        font-weight: 600;
+        white-space: nowrap;
+        gap: 6px;
+        border-radius: 30px;
+      }
+
+      .nav-action-btn svg {
+        width: 12px;
+        height: 12px;
+      }
+      .portfolio-hero {
+        padding: 120px 24px 40px;
+      }
+      .portfolio-hero::before {
+        background-position: 72% top;
+      }
+      .hero-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      .portfolio-intro,
+      .portfolio-bento-section,
+      .portfolio-cta-section,
+      .site-footer {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+      .card-p1, .card-p2, .card-p3, .card-p4, .card-p5 {
+        grid-column: 1 / -1;
+      }
+      .card-inner {
+        padding: 28px 24px;
+      }
+      .card-content {
+        max-width: 58%;
+      }
+      .card-visual {
+        width: 50%;
+      }
+      .card-p5 .card-content {
+        max-width: 55%;
+      }
+      .card-p5 .card-visual {
+        width: 60%;
+      }
+      .cta-banner-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        padding: 32px 28px;
+      }
+      .footer-inner {
+        flex-direction: column;
+        gap: 14px;
+        text-align: center;
+        padding: 20px 0 10px 0;
+      }
+      .footer-left,
+      .footer-nav,
+      .footer-socials {
+        justify-content: center;
+      }
+      .site-footer {
+        padding-bottom: 28px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 13px 16px;
+      }
+
+      .header-logo-white-img {
+        height: 26px;
+      }
+
+      .nav-right-container {
+        gap: 8px;
+      }
+
+      /* Ajuste del botón Iniciar Proyecto en Móvil */
+      .nav-action-btn {
+        padding: 8px 13px;
+        font-size: 11.5px;
+        font-weight: 600;
+        white-space: nowrap;
+        gap: 6px;
+        border-radius: 30px;
+        letter-spacing: -0.01em;
+      }
+
+      .nav-action-btn svg {
+        display: none;
+      }
+
+      .portfolio-hero::after {
+        background-image:
+          linear-gradient(180deg, rgba(8, 12, 22, 0.5) 0%, rgba(8, 12, 22, 0.8) 40%, rgba(8, 12, 22, 0.94) 100%);
+      }
+
+      .portfolio-hero {
+        padding: 100px 20px 36px;
+      }
+
+      .hero-text-col {
+        gap: 18px;
+      }
+
+      .portfolio-hero-title {
+        font-size: clamp(1.9rem, 7.6vw, 2.2rem);
+      }
+      .portfolio-hero-desc {
+        font-size: 13.5px;
+        line-height: 1.55;
+        margin-bottom: 0;
+      }
+      .btn-explore-projects {
+        width: 100%;
+        justify-content: center;
+        padding: 13px 20px;
+        font-size: 13.5px;
+      }
+      .portfolio-intro {
+        padding: 56px 20px 20px;
+      }
+      .portfolio-bento-section {
+        padding: 6px 20px 64px;
+      }
+      .bento-card {
+        min-height: 240px;
+      }
+      .card-inner {
+        padding: 24px 20px;
+      }
+      .card-content {
+        max-width: 62%;
+      }
+      .card-title {
+        font-size: 1.3rem;
+      }
+      .card-desc {
+        font-size: 0.85rem;
+      }
+      .card-visual {
+        width: 40%;
+      }
+      .card-p5 {
+        min-height: 260px;
+      }
+      .card-p5 .card-content {
+        max-width: 58%;
+      }
+      .card-p5 .card-visual {
+        width: 58%;
+      }
+      .card-p5 .card-inner {
+        padding-bottom: 62px;
+      }
+      .demo-pill-btn {
+        bottom: 16px;
+        left: 20px;
+        right: auto;
+        padding: 8px 16px;
+        font-size: 0.8rem;
+      }
+      .cta-banner-card {
+        align-items: center;
+        text-align: center;
+        padding: 30px 22px;
+      }
+      .cta-btn-launch {
+        width: 100%;
+        justify-content: center;
+      }
+      .cta-cube-decor {
+        right: -30px;
+        opacity: 0.5;
+      }
+      .cta-heading {
+        font-size: 1.45rem;
+      }
+      .footer-nav {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .site-footer {
+        padding-bottom: 20px;
+      }
+      .project-modal-backdrop {
+        padding: 16px;
+        align-items: flex-start;
+        overflow-y: auto;
+      }
+      .project-modal-box {
+        padding: 24px 20px;
+        border-radius: 22px;
+        gap: 18px;
+        margin: auto 0;
+      }
+      .modal-close-btn {
+        top: 14px;
+        right: 14px;
+        width: 36px;
+        height: 36px;
+      }
+      .modal-header-meta {
+        padding-right: 46px;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        row-gap: 8px;
+      }
+      .modal-title {
+        font-size: 1.6rem;
+      }
+      .modal-preview-area {
+        min-height: 160px;
+        padding: 10px;
+      }
+      .modal-preview-img {
+        max-height: 200px;
+      }
+
+      .modal-preview-img.is-portrait {
+        max-height: 56vh;
+      }
+      .modal-gallery {
+        gap: 8px;
+      }
+      .modal-gallery-item {
+        aspect-ratio: 4 / 3;
+        border-radius: 8px;
+      }
+      .modal-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .modal-contact-btn {
+        justify-content: center;
+      }
+    }
+
+    /* Pantallas muy estrechas (iPhone SE / Android pequeños) */
+    @media (max-width: 400px) {
+      .navbar {
+        padding: 12px 14px;
+      }
+
+      .nav-action-btn {
+        padding: 8px 11px;
+        font-size: 11px;
+      }
+
+      .portfolio-hero {
+        padding: 96px 18px 32px;
+      }
+
+      .portfolio-hero-title {
+        font-size: 1.8rem;
+      }
+
+      .portfolio-intro {
+        padding: 48px 18px 18px;
+      }
+
+      .portfolio-bento-section {
+        padding: 6px 18px 56px;
+      }
+
+      .card-content {
+        max-width: 64%;
+      }
+
+      .card-visual {
+        width: 38%;
+      }
+
+      .card-title {
+        font-size: 1.22rem;
+      }
+
+      .card-p5 .card-content {
+        max-width: 78%;
+      }
+
+      .card-p5 .card-visual {
+        width: 100%;
+        opacity: 1;
+      }
+
+      .card-p5 .visual-img.full-landscape {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+
+      .card-p5 .card-visual::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to right,
+          rgba(8, 12, 22, 0.96) 0%,
+          rgba(8, 12, 22, 0.9) 55%,
+          rgba(8, 12, 22, 0.45) 82%,
+          rgba(8, 12, 22, 0.15) 100%);
+        pointer-events: none;
+      }
+
+      .cta-heading {
+        font-size: 1.3rem;
+      }
+    }
+
+    /* Móvil en horizontal / pantallas de poca altura: evita recortes en el Hero */
+    @media (max-height: 560px) and (max-width: 1024px) {
+      .portfolio-hero {
+        padding-top: 92px;
+        padding-bottom: 28px;
+      }
+
+      .hero-text-col {
+        gap: 14px;
+      }
+
+      .portfolio-hero-title {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+      }
+
+      .portfolio-hero-desc {
+        font-size: 13px;
+        line-height: 1.5;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       ELEMENTOS DE CURSOR PERSONALIZADO (DOT + RING)
+       ========================================================================== -->
+  <div class="custom-cursor-dot" id="cursorDot"></div>
+  <div class="custom-cursor-ring" id="cursorRing"></div>
+
+  <!-- ==========================================================================
+       MENÚ MÓVIL / TABLET LATERAL DESLIZABLE (DRAWER)
+       ========================================================================== -->
+  <div class="mobile-menu-drawer" id="mobileMenuDrawer" aria-hidden="true">
+    <div class="mobile-menu-header">
+      <a href="index.html" class="mobile-menu-brand" aria-label="Zoukei Studio">
+        <img src="logo white.png" alt="Zoukei Studio" class="mobile-logo-img">
+      </a>
+      <button id="mobileMenuCloseBtn" class="mobile-menu-close" aria-label="Cerrar menú">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- ENLACES DE NAVEGACIÓN MÓVIL -->
+    <nav class="mobile-nav-links">
+      <a href="index.html#inicio" class="mobile-nav-link">
+        <span data-i18n="nav_inicio">Inicio</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </a>
+      <a href="index.html#servicios" class="mobile-nav-link">
+        <span data-i18n="nav_servicios">Servicios</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </a>
+      <a href="portfolio.html" class="mobile-nav-link active">
+        <span data-i18n="nav_portafolio">Portafolio</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </a>
+      <!-- ÍTEM DESACTIVADO: AI Labs (descomentar para reactivarlo)
+      <a href="index.html#ailabs" class="mobile-nav-link">
+        <span data-i18n="nav_labs">AI Labs</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </a>
+      -->
+      <a href="index.html#contacto" class="mobile-nav-link">
+        <span data-i18n="nav_contacto">Contacto</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </a>
+    </nav>
+
+    <!-- FOOTER DEL MENÚ MÓVIL: TOGGLE DE IDIOMA Y CTA -->
+    <div class="mobile-menu-footer">
+      <div class="mobile-lang-box">
+        <span class="mobile-lang-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span data-i18n="mobile_lang_title">Idioma / Language</span>
+        </span>
+        <div class="mobile-lang-buttons">
+          <button id="mobileLangEs" class="mobile-lang-btn active" data-lang="es">
+            Español (ES)
+          </button>
+          <button id="mobileLangEn" class="mobile-lang-btn" data-lang="en">
+            English (EN)
+          </button>
+        </div>
+      </div>
+
+      <a href="index.html#contacto" class="mobile-cta-btn" id="mobileMenuCta">
+        <span data-i18n="nav_cta">Iniciar Proyecto</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       NAVEGACIÓN SUPERIOR STICKY (IDÉNTICA A HOME CON PORTFOLIO ACTIVO)
+       ========================================================================== -->
+  <header class="navbar" id="siteNavbar">
+    <!-- LOGO A LA IZQUIERDA -->
+    <a href="index.html" class="nav-brand-left" aria-label="Zoukei Studio">
+      <img src="logo white.png" alt="Zoukei Studio" class="header-logo-white-img">
+    </a>
+
+    <!-- MENÚ DE NAVEGACIÓN CENTRADO -->
+    <nav class="nav-menu">
+      <a href="index.html#inicio" class="nav-item" data-i18n="nav_inicio">Inicio</a>
+      <a href="index.html#servicios" class="nav-item" data-i18n="nav_servicios">Servicios</a>
+      <a href="portfolio.html" class="nav-item active" data-i18n="nav_portafolio">Portafolio</a>
+      <!-- ÍTEM DESACTIVADO: AI Labs (descomentar para reactivarlo)
+      <a href="index.html#ailabs" class="nav-item" data-i18n="nav_labs">AI Labs</a>
+      -->
+      <a href="index.html#contacto" class="nav-item" data-i18n="nav_contacto">Contacto</a>
+    </nav>
+
+    <!-- ACCIONES A LA DERECHA -->
+    <div class="nav-right-container">
+      <button id="langToggleBtn" class="lang-switch-btn desktop-lang-btn" aria-label="Cambiar idioma / Switch language" title="Cambiar idioma (ES / EN)">
+        <svg class="globe-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+        <span class="lang-badge">
+          <span class="lang-opt active" id="langOptEs">ES</span>
+          <span class="lang-sep">|</span>
+          <span class="lang-opt" id="langOptEn">EN</span>
+        </span>
+      </button>
+
+      <a href="index.html#contacto" class="nav-action-btn">
+        <span data-i18n="nav_cta">Iniciar Proyecto</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+
+      <button id="hamburgerBtn" class="hamburger-btn" aria-label="Abrir menú" aria-expanded="false">
+        <span class="ham-bar ham-bar-1"></span>
+        <span class="ham-bar ham-bar-2"></span>
+        <span class="ham-bar ham-bar-3"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       HERO PRINCIPAL CINEMATOGRÁFICO DE PORTAFOLIO
+       ========================================================================== -->
+  <section class="portfolio-hero" id="portfolioHero">
+    <div class="hero-container">
+      
+      <!-- Columna Izquierda: Textos y CTA -->
+      <div class="hero-text-col">
+        <div class="portfolio-badge">
+          <span class="badge-dot"></span>
+          <span data-i18n="port_badge">ZOUKEI STUDIO / PORTFOLIO</span>
+        </div>
+
+        <h1 class="portfolio-hero-title">
+          <span data-i18n="port_hero_t1">Ideas que</span><br>
+          <span data-i18n="port_hero_t2">se convierten en</span><br>
+          <span class="hero-gradient-word" data-i18n="port_hero_t3">experiencias.</span>
+        </h1>
+
+        <p class="portfolio-hero-desc" data-i18n="port_hero_desc">
+          Diseño, tecnología y creatividad en proyectos que inspiran, conectan y generan impacto.
+        </p>
+
+        <a href="#portfolioBento" class="btn-explore-projects" id="btnExplore">
+          <span data-i18n="port_hero_btn">Explorar Proyectos</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Transición suave entre Hero y la sección de filtros -->
+    <div class="hero-bottom-transition"></div>
+  </section>
+
+  <!-- ==========================================================================
+       ENCABEZADO DE LA SECCIÓN DE PROYECTOS
+       ========================================================================== -->
+  <section class="portfolio-intro" id="portfolioIntro">
+    <div class="portfolio-intro-inner">
+      <div class="portfolio-intro-badge">
+        <span class="badge-dot"></span>
+        <span data-i18n="port_intro_badge">Portafolio seleccionado</span>
+      </div>
+
+      <h2 class="portfolio-intro-title">
+        <span data-i18n="port_intro_title_1">Proyectos que</span>
+        <span class="gradient-text" data-i18n="port_intro_title_2">dejan huella.</span>
+      </h2>
+
+      <p class="portfolio-intro-subtitle" data-i18n="port_intro_subtitle">
+        Una selección de trabajos donde el diseño 3D, la tecnología y la estrategia se combinan para crear experiencias digitales memorables.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       BENTO GRID ASIMÉTRICO (5 PROYECTOS PRINCIPALES)
+       ========================================================================== -->
+  <section class="portfolio-bento-section" id="portfolioBento">
+    <div class="bento-grid">
+
+      <!-- PROYECTO 01 — WEB DESIGN (NOIR STUDIO) -->
+      <article class="bento-card card-p1" data-category="web" data-proj="1">
+        <div class="card-inner">
+          <div class="card-content">
+            <h2 class="card-title" data-i18n="p1_title">Web Design</h2>
+            <p class="card-desc" data-i18n="p1_desc">Una experiencia web elegante y envolvente.</p>
+            <button class="card-action-btn" data-open-modal="1" aria-label="Ver detalles de Noir Studio">
+              <span data-i18n="card_explore">Ver Proyectos</span>
+              <span class="card-arrow-circle">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </span>
+            </button>
+          </div>
+          <div class="card-visual visual-p1">
+            <img src="proj_01_art_2x.webp" alt="Noir Studio — Web Design" class="visual-img">
+          </div>
+          <div class="card-glare"></div>
+        </div>
+      </article>
+
+      <!-- PROYECTO 02 — IA & AGENTES (NEXUS AI) -->
+      <article class="bento-card card-p2" data-category="ai" data-proj="2">
+        <div class="card-inner">
+          <div class="card-content">
+            <h2 class="card-title" data-i18n="p2_title">IA & Agentes</h2>
+            <p class="card-desc" data-i18n="p2_desc">Agentes inteligentes para un mundo conectado.</p>
+            <button class="card-action-btn" data-open-modal="2" aria-label="Ver detalles de Nexus AI">
+              <span data-i18n="card_explore">Ver Proyectos</span>
+              <span class="card-arrow-circle">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </span>
+            </button>
+          </div>
+          <div class="card-visual visual-p2">
+            <img src="proj_02_art_2x.webp" alt="Nexus AI — Agentes Inteligentes" class="visual-img">
+          </div>
+          <div class="card-glare"></div>
+        </div>
+      </article>
+
+      <!-- PROYECTO 03 — CREATIVIDAD IA (FUTURE FORM) -->
+      <article class="bento-card card-p3" data-category="creative" data-proj="3">
+        <div class="card-inner">
+          <div class="card-content">
+            <h2 class="card-title" data-i18n="p3_title">Creatividad IA</h2>
+            <p class="card-desc" data-i18n="p3_desc">Imágenes y videos con IA que rompen los límites.</p>
+            <button class="card-action-btn" data-open-modal="3" aria-label="Ver detalles de Future Form">
+              <span data-i18n="card_explore">Ver Proyectos</span>
+              <span class="card-arrow-circle">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </span>
+            </button>
+          </div>
+          <div class="card-visual visual-p3">
+            <img src="proj_03_art_2x.webp" alt="Future Form — Creatividad IA" class="visual-img">
+          </div>
+          <div class="card-glare"></div>
+        </div>
+      </article>
+
+      <!-- PROYECTO 04 — MARKETING & ADS (ZENITH BRAND) -->
+      <article class="bento-card card-p4" data-category="marketing" data-proj="4">
+        <div class="card-inner">
+          <div class="card-content">
+            <h2 class="card-title" data-i18n="p4_title">Marketing & Ads</h2>
+            <p class="card-desc" data-i18n="p4_desc">Campañas que conectan y multiplican resultados.</p>
+            <button class="card-action-btn" data-open-modal="4" aria-label="Ver detalles de Zenith Brand">
+              <span data-i18n="card_explore">Ver Proyectos</span>
+              <span class="card-arrow-circle">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </span>
+            </button>
+          </div>
+          <div class="card-visual visual-p4">
+            <img src="proj_04_art_2x.webp" alt="Zenith Brand — Marketing & Ads" class="visual-img">
+          </div>
+          <div class="card-glare"></div>
+        </div>
+      </article>
+
+      <!-- PROYECTO 05 — EXPERIENCIAS INTERACTIVAS (INFINITE MOMENTS) - ANCHO COMPLETO -->
+      <article class="bento-card card-p5" data-category="interactive" data-proj="5">
+        <div class="card-inner">
+          <div class="card-content">
+            <h2 class="card-title" data-i18n="p5_title">Experiencias Interactivas</h2>
+            <p class="card-desc" data-i18n="p5_desc">Invitaciones y experiencias digitales que sorprenden.</p>
+          </div>
+          <div class="card-visual visual-p5">
+            <img src="proj_05_art_clean.webp" alt="Infinite Moments — Experiencias Digitales Japonesas" class="visual-img full-landscape">
+          </div>
+          <!-- Botón de acción rápida Ver Demo en la tarjeta 05 -->
+          <button class="demo-pill-btn" data-open-modal="5" aria-label="Ver Demo de Infinite Moments">
+            <svg class="demo-play-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            <span data-i18n="p5_demo">Ver Demo</span>
+          </button>
+          <div class="card-glare"></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       CTA FINAL: ¿TIENES UNA IDEA EN MENTE?
+       ========================================================================== -->
+  <section class="portfolio-cta-section" id="portfolioCta">
+    <div class="cta-banner-card">
+      <div class="cta-orb-glow" aria-hidden="true"></div>
+      <div class="cta-cube-decor" aria-hidden="true"></div>
+
+      <div class="cta-text-wrap">
+        <h2 class="cta-heading" data-i18n="cta_heading">¿Tienes una idea en mente?</h2>
+        <p class="cta-subline" data-i18n="cta_subline">Hablemos y hagamos algo extraordinario juntos.</p>
+      </div>
+
+      <a href="index.html#contacto" class="cta-btn-launch">
+        <span data-i18n="cta_button">Iniciar Proyecto</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FOOTER IDÉNTICO AL HOME
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-left">
+        <img src="logo white.png" alt="Zoukei Studio Logo" class="footer-logo-img">
+        <span class="footer-copy" data-i18n="footer_copyright">© 2026 Zoukei Studio. Todos los derechos reservados.</span>
+      </div>
+
+      <nav class="footer-nav">
+        <a href="index.html#inicio" class="footer-nav-link" data-i18n="nav_inicio">Inicio</a>
+        <a href="index.html#servicios" class="footer-nav-link" data-i18n="nav_servicios">Servicios</a>
+        <a href="portfolio.html" class="footer-nav-link" data-i18n="nav_portafolio">Portafolio</a>
+        <a href="index.html#contacto" class="footer-nav-link" data-i18n="nav_contacto">Contacto</a>
+      </nav>
+
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/zoukeistudio" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Instagram" title="Instagram (@zoukeistudio)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="https://x.com/zoukeistudio" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="X (Twitter)" title="X (@zoukeistudio)">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+        <a href="https://www.tiktok.com/@zoukeistudio" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="TikTok" title="TikTok (@zoukeistudio)">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15.2a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.81a8.24 8.24 0 0 0 4.76 1.5V6.86a4.84 4.84 0 0 1-1-.17z"/>
+          </svg>
+        </a>
+        <a href="https://www.facebook.com/zoukeistudio" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Facebook" title="Facebook (@zoukeistudio)">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       MODAL INTERACTIVO DE DETALLES DEL PROYECTO
+       ========================================================================== -->
+  <div class="project-modal-backdrop" id="projectModal" aria-hidden="true">
+    <div class="project-modal-box">
+      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Cerrar ventana">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-header-meta">
+        <span class="modal-coming-soon" id="modalComingSoon" hidden>Coming Soon</span>
+      </div>
+
+      <h3 class="modal-title" id="modalTitle" data-i18n="p1_title">Web Design</h3>
+
+      <div class="modal-preview-area">
+        <img src="proj_01_crop_2x.webp" alt="Project Preview" class="modal-preview-img" id="modalImg">
+        <div class="modal-gallery" id="modalGallery" hidden>
+          <a class="modal-gallery-item" target="_blank" rel="noopener noreferrer" aria-label="Dra. Enyth — abrir sitio web"><img class="modal-gallery-img" alt="Dra. Enyth — Diseño Web"></a>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <span style="font-size: 0.85rem; color: var(--text-subtle);" data-i18n="modal_case_study">Caso Demostrativo • Zoukei Studio</span>
+        <a href="index.html#contacto" class="modal-contact-btn">
+          <span data-i18n="modal_cta">Cotizar Proyecto</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       SCRIPTS: CURSOR, FILTROS, 3D TILT, MODAL E I18N
+       ========================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ------------------------------------------------------------------------
+      // 1. GESTIÓN DEL CURSOR PERSONALIZADO (DOT + RING)
+      // ------------------------------------------------------------------------
+      const cursorDot = document.getElementById('cursorDot');
+      const cursorRing = document.getElementById('cursorRing');
+      let mouseX = window.innerWidth * 0.5;
+      let mouseY = window.innerHeight * 0.5;
+      let ringX = mouseX;
+      let ringY = mouseY;
+      let cursorVisible = false;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        if (!cursorVisible) {
+          cursorVisible = true;
+          cursorDot.style.opacity = '1';
+          cursorRing.style.opacity = '1';
+        }
+        cursorDot.style.transform = `translate(${mouseX - 4}px, ${mouseY - 4}px)`;
+      }, { passive: true });
+
+      function renderCursorRing() {
+        ringX += (mouseX - ringX) * 0.18;
+        ringY += (mouseY - ringY) * 0.18;
+        cursorRing.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+        requestAnimationFrame(renderCursorRing);
+      }
+      requestAnimationFrame(renderCursorRing);
+
+      // Hover activo en elementos interactivos
+      document.querySelectorAll('a, button, .bento-card').forEach((el) => {
+        el.addEventListener('mouseenter', () => cursorRing.classList.add('active'));
+        el.addEventListener('mouseleave', () => cursorRing.classList.remove('active'));
+      });
+
+      // ------------------------------------------------------------------------
+      // 2. HEADER STICKY (MISMO COMPORTAMIENTO QUE HOME)
+      // ------------------------------------------------------------------------
+      // El header es fijo vía CSS y se mantiene siempre transparente al hacer
+      // scroll, sin fondo, blur ni cambio de tamaño (igual que en Home).
+
+      // ------------------------------------------------------------------------
+      // 3. MENÚ MÓVIL (HAMBURGER / DRAWER CON ANIMACIÓN DE BARRAS)
+      // ------------------------------------------------------------------------
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const mobileDrawer = document.getElementById('mobileMenuDrawer');
+      const mobileCloseBtn = document.getElementById('mobileMenuCloseBtn');
+
+      function toggleMobileMenu(open) {
+        if (open) {
+          mobileDrawer.classList.add('open');
+          mobileDrawer.setAttribute('aria-hidden', 'false');
+          if (hamburgerBtn) {
+            hamburgerBtn.classList.add('active');
+            hamburgerBtn.setAttribute('aria-expanded', 'true');
+          }
+          document.body.style.overflow = 'hidden';
+        } else {
+          mobileDrawer.classList.remove('open');
+          mobileDrawer.setAttribute('aria-hidden', 'true');
+          if (hamburgerBtn) {
+            hamburgerBtn.classList.remove('active');
+            hamburgerBtn.setAttribute('aria-expanded', 'false');
+          }
+          document.body.style.overflow = '';
+        }
+      }
+
+      if (hamburgerBtn) {
+        hamburgerBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = mobileDrawer.classList.contains('open');
+          toggleMobileMenu(!isOpen);
+        });
+      }
+      if (mobileCloseBtn) mobileCloseBtn.addEventListener('click', () => toggleMobileMenu(false));
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => toggleMobileMenu(false));
+      });
+
+      // ------------------------------------------------------------------------
+      // 4. EFECTO 3D TILT INTERACTIVO EN TARJETAS BENTO
+      // ------------------------------------------------------------------------
+      const bentoCards = document.querySelectorAll('.bento-card');
+      const isTouch = window.matchMedia('(pointer: coarse)').matches;
+      if (!isTouch) {
+        bentoCards.forEach((card) => {
+          const glare = card.querySelector('.card-glare');
+
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const rotateX = ((centerY - y) / centerY) * 7;
+            const rotateY = ((x - centerX) / centerX) * 7;
+
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
+
+            if (glare) {
+              const xPercent = (x / rect.width) * 100;
+              const yPercent = (y / rect.height) * 100;
+              glare.style.background = `radial-gradient(circle at ${xPercent}% ${yPercent}%, rgba(56, 189, 248, 0.22), transparent 55%)`;
+            }
+          });
+
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+          });
+        });
+      }
+
+      // ------------------------------------------------------------------------
+      // 5. MODAL INTERACTIVO DE DETALLES
+      // ------------------------------------------------------------------------
+      // El título del modal usa las mismas claves i18n que las tarjetas
+      // (p1_title … p5_title) para que siempre sean idénticos.
+      const projectData = {
+        1: {
+          img: 'proj_01_crop_2x.webp',
+          gallery: [
+            { img: 'Portfolio/dra_enyth_hero.png', url: 'https://pedianyth.vercel.app/' }
+          ]
+        },
+        2: { img: 'proj_02_crop_2x.webp' },
+        3: { img: 'thinking.jpg', comingSoon: true },
+        4: { img: 'thinking.jpg', comingSoon: true },
+        5: { img: 'Portfolio/invitacion-muestra.gif', portrait: true }
+      };
+
+      const projectModal = document.getElementById('projectModal');
+      const modalCloseBtn = document.getElementById('modalCloseBtn');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalImg = document.getElementById('modalImg');
+      const modalGallery = document.getElementById('modalGallery');
+      const modalGalleryImgs = modalGallery.querySelectorAll('img');
+      const modalGalleryLinks = modalGallery.querySelectorAll('.modal-gallery-item');
+      const modalComingSoon = document.getElementById('modalComingSoon');
+
+      let currentLang = 'es';
+
+      function openModal(id) {
+        const data = projectData[id];
+        if (!data) return;
+
+        const titleKey = 'p' + id + '_title';
+        modalTitle.setAttribute('data-i18n', titleKey);
+        modalTitle.textContent = translations[currentLang][titleKey];
+
+        const hasGallery = Array.isArray(data.gallery) && data.gallery.length > 0;
+        modalImg.hidden = hasGallery;
+        modalGallery.hidden = !hasGallery;
+        if (hasGallery) {
+          modalGalleryImgs.forEach((img, index) => {
+            const item = data.gallery[index];
+            if (!item) return;
+            img.src = item.img;
+            modalGalleryLinks[index].href = item.url;
+          });
+        } else {
+          modalImg.src = data.img;
+          modalImg.alt = translations[currentLang][titleKey] || 'Project Preview';
+          modalImg.classList.toggle('is-portrait', Boolean(data.portrait));
+        }
+
+        modalComingSoon.hidden = !data.comingSoon;
+
+        projectModal.classList.add('open');
+        projectModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        projectModal.classList.remove('open');
+        projectModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('[data-open-modal]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.getAttribute('data-open-modal');
+          openModal(id);
+        });
+      });
+
+      // Abrir modal también al hacer clic en la tarjeta directamente
+      bentoCards.forEach((card) => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          const id = card.getAttribute('data-proj');
+          if (id) openModal(id);
+        });
+      });
+
+      if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+      if (projectModal) {
+        projectModal.addEventListener('click', (e) => {
+          if (e.target === projectModal) closeModal();
+        });
+      }
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && projectModal.classList.contains('open')) {
+          closeModal();
+        }
+      });
+
+      // ------------------------------------------------------------------------
+      // 6. SISTEMA DE INTERNACIONALIZACIÓN (ES / EN)
+      // ------------------------------------------------------------------------
+      const translations = {
+        es: {
+          page_title: "Zoukei Studio — Portafolio | Experiencias Digitales 3D & Desarrollo Creativo",
+          meta_desc: "Portafolio oficial de Zoukei Studio. Proyectos destacados en desarrollo web interactivo, dirección de arte 3D y agentes inteligentes.",
+          nav_inicio: "Inicio",
+          nav_servicios: "Servicios",
+          nav_portafolio: "Portafolio",
+          nav_labs: "AI Labs",
+          nav_contacto: "Contacto",
+          nav_cta: "Iniciar Proyecto",
+          mobile_lang_title: "Idioma / Language",
+          port_badge: "ZOUKEI STUDIO / PORTFOLIO",
+          port_hero_t1: "Ideas que",
+          port_hero_t2: "se convierten en",
+          port_hero_t3: "experiencias.",
+          port_hero_desc: "Diseño, tecnología y creatividad en proyectos que inspiran, conectan y generan impacto.",
+          port_hero_btn: "Explorar Proyectos",
+          port_intro_badge: "Portafolio seleccionado",
+          port_intro_title_1: "Proyectos que",
+          port_intro_title_2: "dejan huella.",
+          port_intro_subtitle: "Una selección de trabajos donde el diseño 3D, la tecnología y la estrategia se combinan para crear experiencias digitales memorables.",
+          p1_title: "Web Design",
+          p1_desc: "Una experiencia web elegante y envolvente.",
+          p2_title: "IA & Agentes",
+          p2_desc: "Agentes inteligentes para un mundo conectado.",
+          p3_title: "Creatividad IA",
+          p3_desc: "Imágenes y videos con IA que rompen los límites.",
+          p4_title: "Marketing & Ads",
+          p4_desc: "Campañas que conectan y multiplican resultados.",
+          p5_title: "Experiencias Interactivas",
+          p5_desc: "Invitaciones y experiencias digitales que sorprenden.",
+          card_explore: "Ver Proyectos",
+          p5_demo: "Ver Demo",
+          cta_heading: "¿Tienes una idea en mente?",
+          cta_subline: "Hablemos y hagamos algo extraordinario juntos.",
+          cta_button: "Iniciar Proyecto",
+          modal_case_study: "Caso Demostrativo • Zoukei Studio",
+          modal_cta: "Cotizar Proyecto",
+          footer_copyright: "© 2026 Zoukei Studio. Todos los derechos reservados."
+        },
+        en: {
+          page_title: "Zoukei Studio — Portfolio | 3D Digital Experiences & Creative Engineering",
+          meta_desc: "Official portfolio of Zoukei Studio. Featured projects in interactive web development, 3D art direction, and intelligent agents.",
+          nav_inicio: "Home",
+          nav_servicios: "Services",
+          nav_portafolio: "Portfolio",
+          nav_labs: "AI Labs",
+          nav_contacto: "Contact",
+          nav_cta: "Start Project",
+          mobile_lang_title: "Language",
+          port_badge: "ZOUKEI STUDIO / PORTFOLIO",
+          port_hero_t1: "Ideas that",
+          port_hero_t2: "transform into",
+          port_hero_t3: "experiences.",
+          port_hero_desc: "Design, technology, and creativity in projects that inspire, connect, and drive high impact.",
+          port_hero_btn: "Explore Projects",
+          port_intro_badge: "Selected Work",
+          port_intro_title_1: "Projects that",
+          port_intro_title_2: "leave a mark.",
+          port_intro_subtitle: "A selection of work where 3D design, technology, and strategy come together to create memorable digital experiences.",
+          p1_title: "Web Design",
+          p1_desc: "An elegant and immersive web experience.",
+          p2_title: "AI & Agents",
+          p2_desc: "Intelligent agents for an interconnected world.",
+          p3_title: "AI Creativity",
+          p3_desc: "AI images and videos breaking traditional boundaries.",
+          p4_title: "Marketing & Ads",
+          p4_desc: "Campaigns that connect and multiply business results.",
+          p5_title: "Interactive Experiences",
+          p5_desc: "Digital invitations and experiences that inspire awe.",
+          card_explore: "View Projects",
+          p5_demo: "Watch Demo",
+          cta_heading: "Have an idea in mind?",
+          cta_subline: "Let's talk and build something extraordinary together.",
+          cta_button: "Start Project",
+          modal_case_study: "Showcase Concept • Zoukei Studio",
+          modal_cta: "Request Project",
+          footer_copyright: "© 2026 Zoukei Studio. All rights reserved."
+        }
+      };
+
+      try {
+        const savedLang = localStorage.getItem('zoukei_lang');
+        if (savedLang && (savedLang === 'es' || savedLang === 'en')) {
+          currentLang = savedLang;
+        }
+      } catch (err) {}
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        try {
+          localStorage.setItem('zoukei_lang', lang);
+        } catch (err) {}
+
+        // Page title & meta
+        if (translations[lang] && translations[lang].page_title) {
+          document.title = translations[lang].page_title;
+        }
+        const metaDesc = document.getElementById('metaDescription');
+        if (metaDesc && translations[lang] && translations[lang].meta_desc) {
+          metaDesc.setAttribute('content', translations[lang].meta_desc);
+        }
+
+        // Textos con data-i18n
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (translations[lang] && translations[lang][key] !== undefined) {
+            el.textContent = translations[lang][key];
+          }
+        });
+
+        // Actualizar badges e indicadores
+        const optEs = document.getElementById('langOptEs');
+        const optEn = document.getElementById('langOptEn');
+        const mobEs = document.getElementById('mobileLangEs');
+        const mobEn = document.getElementById('mobileLangEn');
+
+        if (optEs && optEn) {
+          optEs.classList.toggle('active', lang === 'es');
+          optEn.classList.toggle('active', lang === 'en');
+        }
+        if (mobEs && mobEn) {
+          mobEs.classList.toggle('active', lang === 'es');
+          mobEn.classList.toggle('active', lang === 'en');
+        }
+      }
+
+      // Inicializar idioma guardado
+      applyLanguage(currentLang);
+
+      // Event listeners para cambio de idioma
+      const langToggleBtn = document.getElementById('langToggleBtn');
+      if (langToggleBtn) {
+        langToggleBtn.addEventListener('click', () => {
+          applyLanguage(currentLang === 'es' ? 'en' : 'es');
+        });
+      }
+
+      const mobEs = document.getElementById('mobileLangEs');
+      const mobEn = document.getElementById('mobileLangEn');
+      if (mobEs) mobEs.addEventListener('click', () => applyLanguage('es'));
+      if (mobEn) mobEn.addEventListener('click', () => applyLanguage('en'));
+
+    })();
+  </script>
+</body>
+</html>

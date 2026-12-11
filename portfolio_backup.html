@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Zoukei Studio — Portafolio | Experiencias Digitales & 3D</title>
+  <meta name="description" content="Portafolio oficial de Zoukei Studio. Desarrollo web interactivo, dirección de arte 3D y soluciones de nueva generación.">
+  <!-- FAVICON OFICIAL DE ZOUKEI -->
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="08_Favicon_512.png">
+
+  <!-- FUENTES GOOGLE (IDÉNTICAS AL HOME + CAVEAT PARA DIBUJOS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       VARIABLES DE COLOR & IDENTIDAD ZOUKEI STUDIO (IDÉNTICAS AL HOME)
+       ========================================================================== */
+    :root {
+      /* Unidad de escala dinámica para el frame 1440x1080 */
+      --u: min(100vw / 1440, 100vh / 1080);
+
+      /* Paleta original de Zoukei Studio */
+      --bg-dark: #080c16;
+      --bg-deep: #050811;
+      --primary-blue: #0a5bff;
+      --primary-cyan: #38bdf8;
+      --neon-cyan: #00f0ff;
+      --accent-mint: #4ade80;
+      --text-white: #ffffff;
+      --text-muted: #94a3b8;
+      --text-bright: #e2e8f0;
+      --glass-bg: rgba(15, 23, 42, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --glass-blur: blur(16px);
+      --font-display: 'Sora', sans-serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-dark);
+      color: var(--text-white);
+      font-family: var(--font-body);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+    }
+
+    /* Fondo ambiental idéntico al del resto del sitio */
+    .viewport-backdrop {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: radial-gradient(circle at 50% 30%, #15223e 0%, #0d1424 50%, #080c16 85%, #050811 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .ambient-glow-1 {
+      position: absolute;
+      top: 25%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 65vw;
+      height: 55vh;
+      max-width: 900px;
+      background: radial-gradient(circle, rgba(10, 91, 255, 0.22) 0%, rgba(56, 189, 248, 0.08) 45%, transparent 70%);
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .ambient-glow-2 {
+      position: absolute;
+      bottom: 8%;
+      left: 50%;
+      transform: translate(-50%, 0);
+      width: 50vw;
+      height: 40vh;
+      background: radial-gradient(circle, rgba(0, 240, 255, 0.12) 0%, rgba(10, 91, 255, 0.05) 50%, transparent 70%);
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       BARRA DE NAVEGACIÓN (STICKY / FIXED GLOBAL - EXACTA AL HOME)
+       ========================================================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 22px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-sizing: border-box;
+      pointer-events: none;
+      transition: background 0.35s ease, padding 0.35s ease, backdrop-filter 0.35s ease, border-bottom 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(8, 12, 22, 0.75);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 13px 40px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-brand-left,
+    .nav-menu,
+    .nav-right-container,
+    .hamburger-btn {
+      pointer-events: auto;
+    }
+
+    .nav-brand-left {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .nav-brand-left:hover {
+      transform: translateY(-2px);
+      filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.45));
+    }
+
+    .header-logo-white-img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      padding: 6px 10px;
+      border-radius: 40px;
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-item {
+      padding: 8px 18px;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 30px;
+      transition: all 0.25s ease;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      color: var(--text-white);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-right-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Selector / Botón de traducción de idioma */
+    .lang-switch-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-bright);
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--glass-border);
+      border-radius: 40px;
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      user-select: none;
+    }
+
+    .lang-switch-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(56, 189, 248, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(10, 91, 255, 0.3);
+      color: #ffffff;
+    }
+
+    .lang-switch-btn:active {
+      transform: translateY(0);
+    }
+
+    .lang-switch-btn .globe-icon {
+      color: var(--primary-cyan);
+      transition: transform 0.35s ease;
+    }
+
+    .lang-switch-btn:hover .globe-icon {
+      transform: rotate(25deg);
+    }
+
+    .lang-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .lang-badge .lang-opt {
+      opacity: 0.45;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .lang-badge .lang-opt.active {
+      opacity: 1;
+      color: var(--primary-cyan);
+      font-weight: 700;
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+    }
+
+    .lang-badge .lang-sep {
+      opacity: 0.3;
+      font-weight: 400;
+      margin: 0 1px;
+    }
+
+    .nav-action-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 40px;
+      background: linear-gradient(135deg, var(--primary-blue), #2563eb);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 4px 20px rgba(10, 91, 255, 0.4);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+
+    .nav-action-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(10, 91, 255, 0.6);
+    }
+
+    /* Botón Hamburguesa */
+    .hamburger-btn {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      cursor: pointer;
+      padding: 0;
+      z-index: 100001;
+      transition: all 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .hamburger-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .ham-bar {
+      width: 20px;
+      height: 2px;
+      background-color: #ffffff;
+      border-radius: 2px;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, background-color 0.25s ease;
+      transform-origin: center;
+    }
+
+    .hamburger-btn.active .ham-bar-1 {
+      transform: translateY(7px) rotate(45deg);
+      background-color: var(--primary-cyan);
+    }
+
+    .hamburger-btn.active .ham-bar-2 {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .hamburger-btn.active .ham-bar-3 {
+      transform: translateY(-7px) rotate(-45deg);
+      background-color: var(--primary-cyan);
+    }
+
+    /* Cajón del Menú Móvil / Drawer */
+    .mobile-menu-drawer {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: radial-gradient(circle at 80% 20%, rgba(10, 91, 255, 0.18) 0%, transparent 50%),
+                  rgba(8, 12, 22, 0.97);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      z-index: 100000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 24px 36px 24px;
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+      overflow-y: auto;
+    }
+
+    .mobile-menu-drawer.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mobile-menu-logo {
+      height: 32px;
+      width: auto;
+    }
+
+    .mobile-menu-close {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-border);
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mobile-menu-close:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--primary-cyan);
+    }
+
+    .mobile-nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin: 20px 0;
+    }
+
+    .mobile-nav-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 14px;
+      color: #f1f5f9;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 600;
+      border-radius: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .mobile-nav-link:hover,
+    .mobile-nav-link.active {
+      background: rgba(10, 91, 255, 0.12);
+      color: var(--primary-cyan);
+      border-color: rgba(56, 189, 248, 0.25);
+      padding-left: 18px;
+    }
+
+    .mobile-nav-link svg {
+      opacity: 0.4;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .mobile-nav-link:hover svg {
+      opacity: 1;
+      transform: translateX(4px);
+    }
+
+    .mobile-menu-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mobile-lang-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mobile-lang-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mobile-lang-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .mobile-lang-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .mobile-lang-btn.active {
+      background: linear-gradient(135deg, rgba(10, 91, 255, 0.3) 0%, rgba(56, 189, 248, 0.2) 100%);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #ffffff;
+      box-shadow: 0 4px 18px rgba(10, 91, 255, 0.3);
+    }
+
+    .mobile-lang-btn .flag-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .mobile-lang-btn.active .flag-dot {
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    .mobile-cta-btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 40px;
+      background: linear-gradient(135deg, var(--primary-blue) 0%, #1d4ed8 100%);
+      color: #ffffff;
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 24px rgba(10, 91, 255, 0.45);
+    }
+
+    /* ==========================================================================
+       STAGE CONTAINER (1440 x 1080 CONTENIDO Y CENTRADO)
+       ========================================================================== */
+    .viewport-center {
+      position: absolute;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2;
+    }
+
+    .frame-stage {
+      position: relative;
+      width: calc(1440 * var(--u));
+      height: calc(1080 * var(--u));
+      overflow: hidden;
+      pointer-events: auto;
+    }
+
+    /* HEADLINE GENERAL DE PORTAFOLIO (top: 135u - Rebalanceado sin el badge) */
+    .hero-headline-wrap {
+      position: absolute;
+      top: calc(135 * var(--u));
+      left: 0;
+      width: 100%;
+      text-align: center;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .hero-headline {
+      font-family: 'Inter Tight', 'Sora', sans-serif;
+      font-weight: 800;
+      color: #ffffff;
+      font-size: calc(76 * var(--u));
+      line-height: calc(84 * var(--u));
+      letter-spacing: -0.035em;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+    }
+
+    .hero-headline .line-2 {
+      letter-spacing: -0.022em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 15%, var(--primary-cyan) 65%, var(--primary-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.35));
+    }
+
+    /* SUBLINE GENERAL DE PORTAFOLIO (top: 335u) */
+    .hero-subline-wrap {
+      position: absolute;
+      top: calc(335 * var(--u));
+      left: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .hero-subline {
+      width: 100%;
+      max-width: calc(880 * var(--u));
+      margin: 0 auto;
+      text-align: center;
+      font-size: calc(18 * var(--u));
+      line-height: calc(28 * var(--u));
+      color: #cbd5e1;
+      font-weight: 400;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+
+    /* ==========================================================================
+       CURVED VIDEO CAROUSEL (FILA ARQUEADA CILÍNDRICA - 10 CARDS)
+       ========================================================================== */
+    .carousel-stage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: calc(1440 * var(--u));
+      height: calc(1080 * var(--u));
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .carousel-stage.grabbing {
+      cursor: grabbing;
+    }
+
+    .video-card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      will-change: transform, clip-path;
+      overflow: hidden;
+      background: #090e1a;
+      transition: filter 0.25s ease;
+      box-shadow: 0 calc(12 * var(--u)) calc(30 * var(--u)) rgba(0, 0, 0, 0.7);
+      pointer-events: auto;
+      cursor: grab;
+    }
+
+    .video-card:active {
+      cursor: grabbing;
+    }
+
+    .video-card:hover {
+      filter: brightness(1.1) drop-shadow(0 0 calc(18 * var(--u)) rgba(56, 189, 248, 0.4));
+    }
+
+    /* Contenedor multimedia interno */
+    .card-media-sheet {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .card-poster,
+    .card-video {
+      position: absolute;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .card-poster {
+      z-index: 1;
+      opacity: 1;
+      transition: opacity 0.4s ease;
+    }
+
+    .card-video {
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .card-video.is-ready {
+      opacity: 1;
+    }
+
+    /* Icono play esmerilado abajo a la izquierda */
+    .card-play-pill {
+      position: absolute;
+      bottom: calc(14 * var(--u));
+      left: calc(14 * var(--u));
+      width: calc(30 * var(--u));
+      height: calc(30 * var(--u));
+      border-radius: 50%;
+      background: rgba(8, 12, 22, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+      pointer-events: none;
+    }
+
+    .card-play-pill svg {
+      width: calc(11 * var(--u));
+      height: calc(11 * var(--u));
+      fill: #ffffff;
+      margin-left: calc(2 * var(--u));
+    }
+
+    /* ==========================================================================
+       BOTÓN CTA PRINCIPAL (CONTACTO) EN (626, 901) - 172x58 DENTRO DE ANILLO 190x74
+       ========================================================================== */
+    .cta-ring-wrap {
+      position: absolute;
+      top: calc(893 * var(--u));
+      left: calc(625 * var(--u));
+      width: calc(190 * var(--u));
+      height: calc(74 * var(--u));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 30;
+    }
+
+    .cta-dashed-ring {
+      position: absolute;
+      inset: 0;
+      border: 1.8px dashed rgba(56, 189, 248, 0.55);
+      border-radius: calc(37 * var(--u));
+      animation: rotateRing 24s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes rotateRing {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .cta-action-btn {
+      position: relative;
+      width: calc(172 * var(--u));
+      height: calc(58 * var(--u));
+      border-radius: calc(29 * var(--u));
+      background: linear-gradient(135deg, #0a5bff 0%, #0284c7 100%);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #ffffff;
+      font-family: var(--font-body);
+      font-size: calc(15 * var(--u));
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: calc(8 * var(--u));
+      text-decoration: none;
+      box-shadow: 0 calc(6 * var(--u)) calc(22 * var(--u)) rgba(10, 91, 255, 0.5),
+                  0 0 calc(16 * var(--u)) rgba(56, 189, 248, 0.35);
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cta-action-btn:hover {
+      transform: translateY(calc(-2 * var(--u))) scale(1.03);
+      box-shadow: 0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(10, 91, 255, 0.7),
+                  0 0 calc(24 * var(--u)) rgba(56, 189, 248, 0.6);
+      filter: brightness(1.1);
+    }
+
+    .cta-action-btn svg {
+      width: calc(15 * var(--u));
+      height: calc(15 * var(--u));
+      transition: transform 0.25s ease;
+    }
+
+    .cta-action-btn:hover svg {
+      transform: translateX(calc(3 * var(--u)));
+    }
+
+    /* ==========================================================================
+       FOOTER OFICIAL DE ZOUKEI STUDIO
+       ========================================================================== */
+    .site-footer {
+      display: none;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE DESIGN (TABLETS & MÓVILES: <= 1024px)
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      :root {
+        --u: calc(100vw / 768);
+      }
+
+      html, body {
+        overflow-y: auto;
+        overflow-x: hidden;
+        height: auto;
+        min-height: 100%;
+      }
+
+      /* Navbar en tablet/móvil */
+      .nav-menu {
+        display: none;
+      }
+
+      .desktop-lang-btn {
+        display: none !important;
+      }
+
+      .hamburger-btn {
+        display: flex;
+      }
+
+      .navbar {
+        padding: 14px 22px;
+      }
+
+      .navbar.scrolled {
+        padding: 11px 22px;
+      }
+
+      .nav-action-btn {
+        padding: 8px 16px;
+        font-size: 12.5px;
+      }
+
+      /* Disposición vertical fluida en lugar de 1440x1080 fija */
+      .viewport-center {
+        position: relative;
+        min-height: 100vh;
+        height: auto;
+        padding-top: 96px;
+        padding-bottom: 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        overflow-x: hidden;
+      }
+
+      .frame-stage {
+        width: 100%;
+        max-width: 1000px;
+        height: auto;
+        min-height: 0;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        overflow: visible;
+      }
+
+      .hero-headline-wrap {
+        position: relative;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 0 20px;
+        margin-bottom: 16px;
+        text-align: center;
+      }
+
+      .hero-headline {
+        font-size: clamp(32px, 5.8vw, 52px);
+        line-height: 1.15;
+      }
+
+      .hero-subline-wrap {
+        position: relative;
+        top: 0;
+        left: 0;
+        transform: none;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        padding: 0 24px;
+        margin-bottom: 24px;
+        text-align: center;
+      }
+
+      .hero-subline {
+        font-size: clamp(14px, 2vw, 16.5px);
+        line-height: 1.55;
+        text-align: center;
+        max-width: 680px;
+      }
+
+      /* Franja de carrusel en tablet */
+      .carousel-stage {
+        position: relative;
+        width: 100%;
+        height: 380px;
+        margin: 12px 0 28px 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .cta-ring-wrap {
+        position: relative;
+        top: 0;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin-top: 10px;
+        margin-bottom: 36px;
+      }
+
+      .cta-action-btn {
+        width: 190px;
+        height: 52px;
+        font-size: 15px;
+      }
+
+      .cta-dashed-ring {
+        display: none;
+      }
+
+      /* Footer en tablet */
+      .site-footer {
+        width: 100%;
+        max-width: 1000px;
+        padding: 24px 20px 16px;
+        margin-top: auto;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        z-index: 10;
+      }
+
+      .footer-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .footer-logo-img {
+        height: 20px;
+        width: auto;
+        opacity: 0.9;
+      }
+
+      .footer-copy {
+        font-size: 11px;
+        color: #64748b;
+      }
+
+      .footer-nav {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .footer-nav-link {
+        font-size: 11.5px;
+        color: #94a3b8;
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      .footer-nav-link:hover,
+      .footer-nav-link.active {
+        color: var(--primary-cyan);
+      }
+
+      .footer-socials {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .footer-social-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #94a3b8;
+        text-decoration: none;
+        transition: all 0.2s ease;
+      }
+
+      .footer-social-btn:hover {
+        background: rgba(0, 240, 255, 0.12);
+        color: var(--primary-cyan);
+        border-color: rgba(0, 240, 255, 0.3);
+      }
+
+      .footer-social-btn svg {
+        width: 13px;
+        height: 13px;
+      }
+    }
+
+    /* MÓVILES PEQUEÑOS Y MEDIANOS (<= 640px) */
+    @media (max-width: 640px) {
+      :root {
+        --u: calc(100vw / 640);
+      }
+
+      .navbar {
+        padding: 12px 16px;
+      }
+
+      .navbar.scrolled {
+        padding: 9px 16px;
+      }
+
+      .header-logo-white-img {
+        height: 25px;
+      }
+
+      .nav-action-btn {
+        padding: 7px 12px;
+        font-size: 11px;
+      }
+
+      .viewport-center {
+        padding-top: 84px;
+        padding-bottom: 20px;
+      }
+
+      .hero-headline {
+        font-size: clamp(28px, 8.5vw, 42px);
+        line-height: 1.15;
+      }
+
+      .hero-subline-wrap {
+        padding: 0 16px;
+        margin-bottom: 20px;
+      }
+
+      .hero-subline {
+        font-size: 13.5px;
+        line-height: 1.5;
+      }
+
+      .carousel-stage {
+        height: 310px;
+        margin: 6px 0 22px 0;
+      }
+
+      .cta-ring-wrap {
+        margin-bottom: 28px;
+      }
+
+      .cta-action-btn {
+        width: 175px;
+        height: 48px;
+        font-size: 14px;
+      }
+
+      .site-footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 14px;
+        padding: 20px 16px;
+      }
+
+      .footer-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FONDO CON RESPLANDOR AMBIENTAL DE ZOUKEI -->
+  <div class="viewport-backdrop"></div>
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+
+  <!-- CAJÓN DEL MENÚ MÓVIL / TABLET CON IDIOMA INTEGRADO (IDÉNTICO AL HOME) -->
+  <div class="mobile-menu-drawer" id="mobileMenuDrawer" aria-hidden="true">
+    <div class="mobile-menu-header">
+      <img src="logo white.png" alt="Zoukei Studio Logo" class="mobile-menu-logo">
+      <button class="mobile-menu-close" id="mobileMenuCloseBtn" aria-label="Cerrar menú">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- ENLACES DE NAVEGACIÓN MÓVIL -->
+    <nav class="mobile-nav-links">
+      <a href="index.html#inicio" class="mobile-nav-link">
+        <span data-i18n="nav_inicio">Inicio</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </a>
+      <a href="index.html#servicios" class="mobile-nav-link">
+        <span data-i18n="nav_servicios">Servicios</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </a>
+      <a href="portfolio.html" class="mobile-nav-link active">
+        <span data-i18n="nav_portafolio">Portafolio</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </a>
+      <a href="index.html#ailabs" class="mobile-nav-link">
+        <span data-i18n="nav_labs">AI Labs</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </a>
+      <a href="index.html#contacto" class="mobile-nav-link">
+        <span data-i18n="nav_contacto">Contacto</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </a>
+    </nav>
+
+    <!-- SELECTOR DE IDIOMA DENTRO DEL MENÚ MÓVIL -->
+    <div class="mobile-menu-footer">
+      <div class="mobile-lang-wrap">
+        <span class="mobile-lang-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span data-i18n="mobile_lang_title">Idioma / Language</span>
+        </span>
+        <div class="mobile-lang-buttons">
+          <button id="mobileLangEs" class="mobile-lang-btn active" data-lang="es">
+            <span class="flag-dot"></span> Español (ES)
+          </button>
+          <button id="mobileLangEn" class="mobile-lang-btn" data-lang="en">
+            <span class="flag-dot"></span> English (EN)
+          </button>
+        </div>
+      </div>
+
+      <a href="index.html#contacto" class="mobile-cta-btn" id="mobileMenuCta">
+        <span data-i18n="nav_cta">Iniciar Proyecto</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- NAVEGACIÓN SUPERIOR STICKY (EXACTA AL HOME) -->
+  <header class="navbar" id="siteNavbar">
+    <!-- LOGO WHITE A LA IZQUIERDA -->
+    <a href="index.html#inicio" class="nav-brand-left" aria-label="Zoukei Studio">
+      <img src="logo white.png" alt="Zoukei Studio" class="header-logo-white-img">
+    </a>
+
+    <!-- MENÚ DE NAVEGACIÓN CENTRADO -->
+    <nav class="nav-menu">
+      <a href="index.html#inicio" class="nav-item" data-i18n="nav_inicio">Inicio</a>
+      <a href="index.html#servicios" class="nav-item" data-i18n="nav_servicios">Servicios</a>
+      <a href="portfolio.html" class="nav-item active" data-i18n="nav_portafolio">Portafolio</a>
+      <a href="index.html#ailabs" class="nav-item" data-i18n="nav_labs">AI Labs</a>
+      <a href="index.html#contacto" class="nav-item" data-i18n="nav_contacto">Contacto</a>
+    </nav>
+
+    <!-- BOTÓN DE ACCIÓN Y SELECTOR DE IDIOMA A LA DERECHA -->
+    <div class="nav-right-container">
+      <!-- BOTÓN TRADUCIR IDIOMA EN DESKTOP (se oculta en móviles y se integra al menú hamburguesa) -->
+      <button id="langToggleBtn" class="lang-switch-btn desktop-lang-btn" aria-label="Cambiar idioma / Switch language" title="Cambiar idioma (ES / EN)">
+        <svg class="globe-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+        <span class="lang-badge">
+          <span class="lang-opt active" id="langOptEs">ES</span>
+          <span class="lang-sep">|</span>
+          <span class="lang-opt" id="langOptEn">EN</span>
+        </span>
+      </button>
+
+      <!-- BOTÓN INICIAR PROYECTO -->
+      <a href="index.html#contacto" class="nav-action-btn">
+        <span data-i18n="nav_cta">Iniciar Proyecto</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+
+      <!-- BOTÓN HAMBURGUESA (TABLET Y MÓVIL) -->
+      <button id="hamburgerBtn" class="hamburger-btn" aria-label="Abrir menú" aria-expanded="false">
+        <span class="ham-bar ham-bar-1"></span>
+        <span class="ham-bar ham-bar-2"></span>
+        <span class="ham-bar ham-bar-3"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ESCENARIO PRINCIPAL 1440x1080 CENTRADO -->
+  <div class="viewport-center">
+    <div class="frame-stage" id="frameStage">
+
+      <!-- 1. HEADLINE GENERAL DE PORTAFOLIO (top: 135) -->
+      <div class="hero-headline-wrap" id="animHeadline">
+        <h1 class="hero-headline">
+          <span class="line-1" data-i18n="headline_l1">Nuestras Creaciones</span> <br>
+          <span class="line-2 gradient-text" data-i18n="headline_l2">Innovación Digital & Experiencias 3D</span>
+        </h1>
+      </div>
+
+      <!-- 2. SUBLINE GENERAL DE PORTAFOLIO (top: 335) -->
+      <div class="hero-subline-wrap" id="animSubline">
+        <p class="hero-subline" data-i18n="hero_subline">
+          Explora una selección de nuestros proyectos más destacados: desarrollo web interactivo, dirección de arte 3D y sistemas inteligentes diseñados para transformar marcas y captar todas las miradas.
+        </p>
+      </div>
+
+      <!-- 4. CARRUSEL CILÍNDRICO DE 10 CARDS (AUTO-SCROLL + PAUSA EN HOVER + DRAGGABLE) -->
+      <div class="carousel-stage" id="carouselStage" aria-label="Carrusel interactivo de proyectos">
+        <!-- Generado dinámicamente por JavaScript -->
+      </div>
+
+      <!-- 5. BOTÓN CTA CONTACTO (626, 893) -->
+      <div class="cta-ring-wrap" id="animCta">
+        <div class="cta-dashed-ring"></div>
+        <a href="index.html#contacto" class="cta-action-btn">
+          <span data-i18n="btn_cta">Contacto</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- FOOTER OFICIAL DE ZOUKEI STUDIO (TABLET & MÓVIL) -->
+    <footer class="site-footer">
+      <div class="footer-left">
+        <img src="logo white.png" alt="Zoukei Studio Logo" class="footer-logo-img">
+        <span class="footer-copy" data-i18n="footer_copyright">© 2026 Zoukei Studio. Todos los derechos reservados.</span>
+      </div>
+
+      <nav class="footer-nav">
+        <a href="index.html#heroSection" class="footer-nav-link" data-i18n="nav_inicio">Inicio</a>
+        <a href="index.html#servicios" class="footer-nav-link" data-i18n="nav_servicios">Servicios</a>
+        <a href="portfolio.html" class="footer-nav-link active" data-i18n="nav_portafolio">Portafolio</a>
+        <a href="index.html#contacto" class="footer-nav-link" data-i18n="nav_contacto">Contacto</a>
+      </nav>
+
+      <div class="footer-socials">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Instagram" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Facebook" title="Facebook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+          </svg>
+        </a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="LinkedIn" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+        </a>
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="X (Twitter)" title="X (Twitter)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
+            <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
+          </svg>
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- JAVASCRIPT: MOTOR GEOMÉTRICO CILÍNDRICO, HOVER PAUSE & MENÚ MÓVIL -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ------------------------------------------------------------------------
+      // ASSETS MULTIMEDIA (POSTER Y VIDEO EN GRILLA 5x2)
+      // ------------------------------------------------------------------------
+      const POSTER_SRC = 'reelmark_poster.webp';
+      const VIDEO_SRC = 'reelmark_grid.mp4';
+      const CLOUDFRONT_VIDEO = 'https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/04fd3d5f-99d7-476e-98a4-46c08518ffb3.mp4';
+      const CLOUDFRONT_POSTER = 'https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/b7ebb74a-8c8a-4f7e-8f80-55e2d74ecd05.webp';
+
+      const TOTAL_CARDS = 10;
+      const CARD_PITCH = 215.6; // 196u * 1.10 = 215.6u (+10% tamaño y paso entre tarjetas)
+      const TOTAL_TRACK_WIDTH = TOTAL_CARDS * CARD_PITCH; // 2156u
+      const AUTO_SCROLL_SPEED = -55; // ~55u por segundo (proporcional al +10% de escala)
+
+      const stage = document.getElementById('carouselStage');
+      const cards = [];
+
+      // Estado de posición y física (Inercia / Fling)
+      let scrollOffset = 0;
+      let currentVelocity = AUTO_SCROLL_SPEED;
+      let isDragging = false;
+      let isHovered = false; // Detención en hover
+      let dragStartX = 0;
+      let dragStartOffset = 0;
+      let lastDragX = 0;
+      let lastDragTime = performance.now();
+      let dragVelocity = 0;
+
+      // ------------------------------------------------------------------------
+      // CONSTRUCCIÓN DEL DOM DE LAS 10 TARJETAS
+      // ------------------------------------------------------------------------
+      for (let i = 0; i < TOTAL_CARDS; i++) {
+        const cardEl = document.createElement('article');
+        cardEl.className = 'video-card';
+        cardEl.setAttribute('data-card-index', i);
+
+        const mediaSheet = document.createElement('div');
+        mediaSheet.className = 'card-media-sheet';
+
+        // Imagen Poster (Fallback inmediato con primer fotograma)
+        const posterImg = document.createElement('img');
+        posterImg.className = 'card-poster';
+        posterImg.alt = `Zoukei Project ${i + 1}`;
+        posterImg.src = POSTER_SRC;
+        posterImg.onerror = function () { this.src = CLOUDFRONT_POSTER; };
+
+        // Video elemento compartido
+        const videoEl = document.createElement('video');
+        videoEl.className = 'card-video';
+        videoEl.muted = true;
+        videoEl.loop = true;
+        videoEl.playsInline = true;
+        videoEl.preload = 'auto';
+        videoEl.src = VIDEO_SRC;
+        videoEl.onerror = function () { this.src = CLOUDFRONT_VIDEO; };
+
+        // Icono de play redondeado esmerilado
+        const playPill = document.createElement('div');
+        playPill.className = 'card-play-pill';
+        playPill.innerHTML = `
+          <svg viewBox="0 0 24 24">
+            <polygon points="7,4 20,12 7,20"></polygon>
+          </svg>
+        `;
+
+        mediaSheet.appendChild(posterImg);
+        mediaSheet.appendChild(videoEl);
+        cardEl.appendChild(mediaSheet);
+        cardEl.appendChild(playPill);
+        stage.appendChild(cardEl);
+
+        cards.push({
+          el: cardEl,
+          poster: posterImg,
+          video: videoEl,
+          index: i
+        });
+
+        // Sincronizar y desvanecer al estar listo
+        videoEl.addEventListener('playing', () => {
+          videoEl.classList.add('is-ready');
+        }, { once: true });
+
+        videoEl.play().catch(() => {});
+
+        // ------------------------------------------------------------------------
+        // DETECCIÓN DE HOVER: DETIENE EL CARRUSEL ÚNICAMENTE SOBRE LAS TARJETAS
+        // ------------------------------------------------------------------------
+        cardEl.addEventListener('mouseenter', () => {
+          if (!isDragging) isHovered = true;
+        });
+
+        cardEl.addEventListener('mouseleave', () => {
+          if (!isDragging) {
+            // Verificar si el cursor no pasó a otra tarjeta adyacente
+            const onAnyCard = cards.some(c => c.el.matches(':hover'));
+            if (!onAnyCard) {
+              isHovered = false;
+            }
+          }
+        });
+      }
+
+      // Sincronización continua: se detiene SOLO cuando el cursor está sobre un .video-card
+      document.addEventListener('mousemove', (e) => {
+        if (isDragging) return;
+        const cardUnderCursor = e.target.closest('.video-card');
+        isHovered = !!cardUnderCursor;
+      });
+
+      document.addEventListener('mouseleave', () => {
+        if (!isDragging) {
+          isHovered = false;
+        }
+      });
+
+      // ------------------------------------------------------------------------
+      // FÓRMULA DE CURVATURA CILÍNDRICA ADAPTABLE (RESPONSIVE TABLET, MÓVIL & DESKTOP)
+      // ------------------------------------------------------------------------
+      function updateCarouselGeometry(uScale) {
+        const u = uScale; // Escala frame en px
+        const isStacked = window.innerWidth <= 1024;
+        const stageWidth = stage.clientWidth || window.innerWidth;
+        const stageHeight = stage.clientHeight || (window.innerWidth <= 640 ? 310 : 380);
+
+        // Centro y amplitud adaptable: en móvil/tablet se centra en el contenedor
+        const centerX_u = isStacked ? (stageWidth / (2 * u)) : 720;
+        const halfSpan_u = isStacked ? (centerX_u * 0.98) : 706;
+        const centerY_u = isStacked ? (stageHeight / (2 * u)) : 687;
+
+        for (let i = 0; i < TOTAL_CARDS; i++) {
+          const card = cards[i];
+
+          // 1. Posición base relativa al centro
+          let t = ((i * CARD_PITCH + scrollOffset + TOTAL_TRACK_WIDTH / 2) % TOTAL_TRACK_WIDTH);
+          if (t < 0) t += TOTAL_TRACK_WIDTH;
+          t -= (TOTAL_TRACK_WIDTH / 2);
+
+          // 2. Empuje hacia afuera: x = centerX_u + t * (1 + 0.083 * (t / halfSpan_u)^2)
+          const tNorm = t / halfSpan_u;
+          const xCenter_u = centerX_u + t * (1 + 0.083 * tNorm * tNorm);
+
+          // 3. Distancia normalizada d = |x - centerX_u| / halfSpan_u
+          const d = Math.abs(xCenter_u - centerX_u) / halfSpan_u;
+
+          // Si la tarjeta está demasiado lejos fuera de pantalla, ocultar
+          if (xCenter_u < -halfSpan_u * 0.5 || xCenter_u > centerX_u + halfSpan_u * 1.5) {
+            card.el.style.display = 'none';
+            continue;
+          } else {
+            card.el.style.display = 'block';
+          }
+
+          // 4. Ancho (+10%): W = (170 + 48 * d^2)u * 1.10
+          const W_u = (170 + 48 * d * d) * 1.10;
+
+          // 5. Centro vertical: Yc = centerY_u - (12 * d^2)
+          const Yc_u = centerY_u - (12 * d * d);
+
+          // 6. Alturas de cada borde vertical (+10%): (280 + 92 * q^2.6)u * 1.10
+          const xLeft_u = xCenter_u - W_u / 2;
+          const xRight_u = xCenter_u + W_u / 2;
+
+          const qLeft = Math.abs(xLeft_u - centerX_u) / halfSpan_u;
+          const qRight = Math.abs(xRight_u - centerX_u) / halfSpan_u;
+
+          const H_left_u = (280 + 92 * Math.pow(qLeft, 2.6)) * 1.10;
+          const H_right_u = (280 + 92 * Math.pow(qRight, 2.6)) * 1.10;
+
+          // Coordenadas superiores e inferiores
+          const top_left_u = Yc_u - H_left_u / 2;
+          const bot_left_u = Yc_u + H_left_u / 2;
+          const top_right_u = Yc_u - H_right_u / 2;
+          const bot_right_u = Yc_u + H_right_u / 2;
+
+          // Convertir a píxeles
+          const xPosPx = xLeft_u * u;
+          const minTopPx = Math.min(top_left_u, top_right_u) * u;
+          const maxBotPx = Math.max(bot_left_u, bot_right_u) * u;
+          const cardWidthPx = W_u * u;
+          const cardHeightPx = maxBotPx - minTopPx;
+
+          card.el.style.transform = `translate3d(${xPosPx}px, ${minTopPx}px, 0)`;
+          card.el.style.width = `${cardWidthPx}px`;
+          card.el.style.height = `${cardHeightPx}px`;
+
+          // 7. Recorte de cuadrilátero con esquinas redondeadas 15u: clip-path: path()
+          const r = Math.min(15 * u, cardWidthPx / 4);
+          const local_y_tl = (top_left_u * u) - minTopPx;
+          const local_y_bl = (bot_left_u * u) - minTopPx;
+          const local_y_tr = (top_right_u * u) - minTopPx;
+          const local_y_br = (bot_right_u * u) - minTopPx;
+
+          const slopeTop = (local_y_tr - local_y_tl) / cardWidthPx;
+          const slopeBot = (local_y_br - local_y_bl) / cardWidthPx;
+
+          const pathD = `M 0,${local_y_tl + r} ` +
+            `Q 0,${local_y_tl} ${r},${local_y_tl + slopeTop * r} ` +
+            `L ${cardWidthPx - r},${local_y_tr - slopeTop * r} ` +
+            `Q ${cardWidthPx},${local_y_tr} ${cardWidthPx},${local_y_tr + r} ` +
+            `L ${cardWidthPx},${local_y_br - r} ` +
+            `Q ${cardWidthPx},${local_y_br} ${cardWidthPx - r},${local_y_br - slopeBot * r} ` +
+            `L ${r},${local_y_bl + slopeBot * r} ` +
+            `Q 0,${local_y_bl} 0,${local_y_bl - r} Z`;
+
+          card.el.style.clipPath = `path('${pathD}')`;
+          card.el.style.webkitClipPath = `path('${pathD}')`;
+
+          // 8. Posicionamiento del mosaico 5x2 (Tile Mapping)
+          const col = i % 5;
+          const row = Math.floor(i / 5);
+
+          const tileHeight = Math.max(cardHeightPx, cardWidthPx / 0.7111);
+          const tileWidth = tileHeight * 0.7111;
+
+          const gridWidth = 5 * tileWidth;
+          const gridHeight = 2 * tileHeight;
+
+          const offsetX = -col * tileWidth + (cardWidthPx - tileWidth) / 2;
+          const offsetY = -row * tileHeight + (cardHeightPx - tileHeight) / 2;
+
+          const styleTransform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
+          const styleWidth = `${gridWidth}px`;
+          const styleHeight = `${gridHeight}px`;
+
+          card.poster.style.transform = styleTransform;
+          card.poster.style.width = styleWidth;
+          card.poster.style.height = styleHeight;
+
+          card.video.style.transform = styleTransform;
+          card.video.style.width = styleWidth;
+          card.video.style.height = styleHeight;
+        }
+      }
+
+      // ------------------------------------------------------------------------
+      // BUCLE DE ANIMACIÓN CONTINUA & FÍSICA (DETENCIÓN EN HOVER)
+      // ------------------------------------------------------------------------
+      let lastFrameTime = performance.now();
+
+      function animationLoop(now) {
+        const dt = Math.min((now - lastFrameTime) / 1000, 0.1);
+        lastFrameTime = now;
+
+        const u = getFrameScale();
+
+        if (!isDragging) {
+          if (Math.abs(currentVelocity) > Math.abs(AUTO_SCROLL_SPEED) * 1.05) {
+            // Si hubo inercia por lanzamiento manual, decaer
+            currentVelocity *= Math.pow(0.05, dt);
+            scrollOffset += currentVelocity * dt;
+          } else if (isHovered) {
+            // DETENER COMPLETAMENTE SOLO EN HOVER SOBRE LAS TARJETAS
+            currentVelocity = 0;
+          } else {
+            // Reanudar suavemente la velocidad continua
+            currentVelocity = currentVelocity * 0.92 + AUTO_SCROLL_SPEED * 0.08;
+            scrollOffset += currentVelocity * dt;
+          }
+        }
+
+        // Mantener dentro del rango cíclico
+        scrollOffset = ((scrollOffset % TOTAL_TRACK_WIDTH) + TOTAL_TRACK_WIDTH) % TOTAL_TRACK_WIDTH;
+
+        updateCarouselGeometry(u);
+        requestAnimationFrame(animationLoop);
+      }
+
+      requestAnimationFrame((now) => {
+        lastFrameTime = now;
+        animationLoop(now);
+      });
+
+      // ------------------------------------------------------------------------
+      // INTERACCIÓN DE ARRASTRE (DRAG & FLING CON INERCIA)
+      // ------------------------------------------------------------------------
+      function getFrameScale() {
+        if (window.innerWidth <= 640) {
+          return window.innerWidth / 640;
+        } else if (window.innerWidth <= 1024) {
+          return window.innerWidth / 768;
+        } else {
+          return Math.min(window.innerWidth / 1440, window.innerHeight / 1080);
+        }
+      }
+
+      stage.addEventListener('pointerdown', (e) => {
+        const targetCard = e.target.closest('.video-card');
+        if (!targetCard) return;
+
+        isDragging = true;
+        stage.style.pointerEvents = 'auto';
+        stage.classList.add('grabbing');
+        try { stage.setPointerCapture(e.pointerId); } catch (_) {}
+
+        const u = getFrameScale();
+        dragStartX = e.clientX;
+        dragStartOffset = scrollOffset;
+        lastDragX = e.clientX;
+        lastDragTime = performance.now();
+        dragVelocity = 0;
+      });
+
+      stage.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const now = performance.now();
+        const dt = (now - lastDragTime) / 1000;
+        const u = getFrameScale();
+
+        const deltaPx = e.clientX - dragStartX;
+        const delta_u = deltaPx / u;
+        scrollOffset = dragStartOffset + delta_u;
+
+        if (dt > 0.005) {
+          const instVelocity = ((e.clientX - lastDragX) / u) / dt;
+          dragVelocity = dragVelocity * 0.35 + instVelocity * 0.65;
+          lastDragX = e.clientX;
+          lastDragTime = now;
+        }
+      });
+
+      function stopDragging(e) {
+        if (!isDragging) return;
+        isDragging = false;
+        stage.classList.remove('grabbing');
+        stage.style.pointerEvents = 'none';
+        try { stage.releasePointerCapture(e.pointerId); } catch (_) {}
+
+        if (Math.abs(dragVelocity) > 20) {
+          currentVelocity = dragVelocity;
+        } else {
+          const cardUnderCursor = document.querySelector('.video-card:hover');
+          isHovered = !!cardUnderCursor;
+        }
+      }
+
+      stage.addEventListener('pointerup', stopDragging);
+      stage.addEventListener('pointercancel', stopDragging);
+
+      // ------------------------------------------------------------------------
+      // ANIMACIONES DE ENTRADA (WEB ANIMATIONS API)
+      // ------------------------------------------------------------------------
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!prefersReducedMotion) {
+        const animHeadline = document.getElementById('animHeadline');
+        const animSubline = document.getElementById('animSubline');
+        const animCta = document.getElementById('animCta');
+
+        if (animHeadline) {
+          animHeadline.animate([
+            { opacity: 0, filter: 'blur(14px)', transform: 'translateY(24px)' },
+            { opacity: 1, filter: 'blur(0)', transform: 'translateY(0)' }
+          ], { duration: 750, delay: 100, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' });
+        }
+
+        if (animSubline) {
+          animSubline.animate([
+            { opacity: 0, transform: 'translateY(16px)' },
+            { opacity: 1, transform: 'translateY(0)' }
+          ], { duration: 700, delay: 280, easing: 'ease-out', fill: 'forwards' });
+        }
+
+        if (animCta) {
+          animCta.animate([
+            { opacity: 0, transform: 'scale(0.85) translateY(20px)' },
+            { opacity: 1, transform: 'scale(1) translateY(0)' }
+          ], { duration: 700, delay: 480, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)', fill: 'forwards' });
+        }
+      }
+
+      // ------------------------------------------------------------------------
+      // SISTEMA DE INTERNACIONALIZACIÓN (BILINGÜE ESPAÑOL / INGLÉS)
+      // ------------------------------------------------------------------------
+      const translations = {
+        es: {
+          nav_inicio: "Inicio",
+          nav_servicios: "Servicios",
+          nav_portafolio: "Portafolio",
+          nav_labs: "AI Labs",
+          nav_contacto: "Contacto",
+          nav_cta: "Iniciar Proyecto",
+          mobile_lang_title: "Idioma / Language",
+          headline_l1: "Nuestras Creaciones",
+          headline_l2: "Innovación Digital & Experiencias 3D",
+          hero_subline: "Explora una selección de nuestros proyectos más destacados: desarrollo web interactivo, dirección de arte 3D y sistemas inteligentes diseñados para transformar marcas y captar todas las miradas.",
+          btn_cta: "Contacto",
+          footer_copyright: "© 2026 Zoukei Studio. Todos los derechos reservados."
+        },
+        en: {
+          nav_inicio: "Home",
+          nav_servicios: "Services",
+          nav_portafolio: "Portfolio",
+          nav_labs: "AI Labs",
+          nav_contacto: "Contact",
+          nav_cta: "Start Project",
+          mobile_lang_title: "Language",
+          headline_l1: "Our Creations",
+          headline_l2: "Digital Innovation & 3D Experiences",
+          hero_subline: "Explore a curated selection of our finest work: interactive web engineering, 3D art direction, and intelligent systems built to transform brands and command attention.",
+          btn_cta: "Contact",
+          footer_copyright: "© 2026 Zoukei Studio. All rights reserved."
+        }
+      };
+
+      let currentLang = 'es';
+      try {
+        const savedLang = localStorage.getItem('zoukei_lang');
+        if (savedLang === 'es' || savedLang === 'en') {
+          currentLang = savedLang;
+        }
+      } catch (_) {}
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (translations[lang] && translations[lang][key] !== undefined) {
+            el.innerHTML = translations[lang][key];
+          }
+        });
+
+        // Selector desktop
+        const optEs = document.getElementById('langOptEs');
+        const optEn = document.getElementById('langOptEn');
+        if (optEs && optEn) {
+          if (lang === 'es') {
+            optEs.classList.add('active');
+            optEn.classList.remove('active');
+          } else {
+            optEs.classList.remove('active');
+            optEn.classList.add('active');
+          }
+        }
+
+        // Selector móvil
+        const mobileLangEs = document.getElementById('mobileLangEs');
+        const mobileLangEn = document.getElementById('mobileLangEn');
+        if (mobileLangEs && mobileLangEn) {
+          if (lang === 'es') {
+            mobileLangEs.classList.add('active');
+            mobileLangEn.classList.remove('active');
+          } else {
+            mobileLangEs.classList.remove('active');
+            mobileLangEn.classList.add('active');
+          }
+        }
+
+        try { localStorage.setItem('zoukei_lang', lang); } catch (_) {}
+      }
+
+      // Evento selector idioma desktop
+      const langToggleBtn = document.getElementById('langToggleBtn');
+      if (langToggleBtn) {
+        langToggleBtn.addEventListener('click', () => {
+          applyLanguage(currentLang === 'es' ? 'en' : 'es');
+        });
+      }
+
+      // Eventos selectores idioma móvil
+      const mobileLangEs = document.getElementById('mobileLangEs');
+      const mobileLangEn = document.getElementById('mobileLangEn');
+      if (mobileLangEs) mobileLangEs.addEventListener('click', () => applyLanguage('es'));
+      if (mobileLangEn) mobileLangEn.addEventListener('click', () => applyLanguage('en'));
+
+      applyLanguage(currentLang);
+
+      // ------------------------------------------------------------------------
+      // CONTROLADOR DEL HEADER STICKY & MENÚ MÓVIL
+      // ------------------------------------------------------------------------
+      const siteNavbar = document.getElementById('siteNavbar');
+      window.addEventListener('scroll', () => {
+        if (!siteNavbar) return;
+        if (window.pageYOffset > 25) {
+          siteNavbar.classList.add('scrolled');
+        } else {
+          siteNavbar.classList.remove('scrolled');
+        }
+      }, { passive: true });
+
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const mobileMenuCloseBtn = document.getElementById('mobileMenuCloseBtn');
+      const mobileMenuDrawer = document.getElementById('mobileMenuDrawer');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+      const mobileMenuCta = document.getElementById('mobileMenuCta');
+
+      function openMobileMenu() {
+        if (!mobileMenuDrawer) return;
+        mobileMenuDrawer.classList.add('open');
+        mobileMenuDrawer.setAttribute('aria-hidden', 'false');
+        if (hamburgerBtn) {
+          hamburgerBtn.classList.add('active');
+          hamburgerBtn.setAttribute('aria-expanded', 'true');
+        }
+      }
+
+      function closeMobileMenu() {
+        if (!mobileMenuDrawer) return;
+        mobileMenuDrawer.classList.remove('open');
+        mobileMenuDrawer.setAttribute('aria-hidden', 'true');
+        if (hamburgerBtn) {
+          hamburgerBtn.classList.remove('active');
+          hamburgerBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      if (hamburgerBtn) {
+        hamburgerBtn.addEventListener('click', () => {
+          if (mobileMenuDrawer && mobileMenuDrawer.classList.contains('open')) {
+            closeMobileMenu();
+          } else {
+            openMobileMenu();
+          }
+        });
+      }
+
+      if (mobileMenuCloseBtn) {
+        mobileMenuCloseBtn.addEventListener('click', closeMobileMenu);
+      }
+
+      mobileNavLinks.forEach((link) => {
+        link.addEventListener('click', closeMobileMenu);
+      });
+
+      if (mobileMenuCta) {
+        mobileMenuCta.addEventListener('click', closeMobileMenu);
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileMenuDrawer && mobileMenuDrawer.classList.contains('open')) {
+          closeMobileMenu();
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>
